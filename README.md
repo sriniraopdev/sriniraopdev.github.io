@@ -253,9 +253,7 @@ For a 5–7 year senior/staff level role, interviewers look for independent owne
 
 ---
 
-## 8. Top 20 Expected Interview Questions
-
-## Top 20 Expected Interview Questions
+## 8. Interview Questions
 
 1. **Explain MVC and MVVM architecture.**  
    In MVC, the Controller coordinates interactions between the Model and View, which often leads to bloated view controllers. In MVVM, a ViewModel handles presentation logic and separates business logic from the UI, improving testability and maintainability.
@@ -319,35 +317,4 @@ For a 5–7 year senior/staff level role, interviewers look for independent owne
 
 ---
 
-## 9. Practical Coding Questions Checklist
 
-* Reverse a string / check for a palindrome (two-pointer approach, $O(n)$ time).
-* Find duplicate elements / remove duplicates from an array (using `Set`, $O(n)$ time).
-* Find the second-largest number in an array (single pass, $O(n)$ time).
-* Find character frequency in a string (`Dictionary` with `counts[char, default: 0] += 1`).
-* Sort an array without using built-in `sort()` (Merge Sort / Quick Sort).
-* Implement a thread-safe Singleton (`static let shared`, `private init()`).
-* Implement a generic API call using `URLSession` and `async/await`.
-* Build a simple MVVM screen (Model + ViewModel + View).
-
----
-
-## 10. 2-Minute Project Explanation Template
-
-* **Product & Context:** What the app does, target users, and scale.
-* **Your Ownership:** End-to-end responsibilities, architectural decisions, mentoring, and cross-functional work.
-* **Architecture & Persistence:** Why you chose MVVM/Coordinator/DI and how REST APIs integrated with CoreData/SQLite.
-* **Hardest Technical Challenge:** A concrete offline-sync, concurrency, or memory leak problem you resolved.
-* **Measurable Impact:** How you improved crash-free sessions, launch time, or scroll performance, and how you handled production bugs.
-
----
-
-## 11. Last-Minute Revision Schedule (~3 hrs 20 min)
-
-* [ ] **30 min:** Swift fundamentals & ARC
-* [ ] **30 min:** MVC, MVVM, UIKit & SwiftUI
-* [ ] **40 min:** CoreData & offline-first synchronization
-* [ ] **30 min:** GCD, `async/await` & threading
-* [ ] **20 min:** REST APIs & error handling
-* [ ] **20 min:** Memory management & performance (Instruments)
-* [ ] **30 min:** Project explanation & behavioral scenarios
