@@ -1,7 +1,5 @@
 # Senior iOS Developer Interview Preparation Guide
 
-**Target Level:** Senior / Staff iOS Engineer (5–7 years experience)  
-**Target Role Context:** Native iOS Development (Procore — Bengaluru)  
 **Core Focus Areas:** Swift & Objective-C, Architecture (MVVM / Coordinator / DI), Offline-First Design, Concurrency, Memory & Performance Optimization, and End-to-End Engineering Ownership.
 
 ---
@@ -257,26 +255,67 @@ For a 5–7 year senior/staff level role, interviewers look for independent owne
 
 ## 8. Top 20 Expected Interview Questions
 
-1. Explain MVC and MVVM architecture.
-2. What is ARC in Swift?
-3. Difference between `weak`, `strong`, and `unowned`?
-4. What is a retain cycle and how do you break it?
-5. Difference between `struct` and `class`?
-6. Explain GCD and `OperationQueue`.
-7. What is `async/await` and how do Actors help?
-8. How does CoreData work (stack, contexts, threading)?
-9. How do you implement offline-first architecture?
-10. How do you handle API failures?
-11. How do you resolve data synchronization conflicts?
-12. How do you optimize app performance?
-13. How do you identify and fix memory leaks?
-14. What is Dependency Injection?
-15. How do you debug production crashes?
-16. Difference between UIKit and SwiftUI?
-17. How do you manage background tasks?
-18. How do you ensure thread safety?
-19. How do you handle large datasets in `UITableView`?
-20. Explain your end-to-end feature development process.
+## Top 20 Expected Interview Questions
+
+1. **Explain MVC and MVVM architecture.**  
+   In MVC, the Controller coordinates interactions between the Model and View, which often leads to bloated view controllers. In MVVM, a ViewModel handles presentation logic and separates business logic from the UI, improving testability and maintainability.
+
+2. **What is ARC in Swift?**  
+   Automatic Reference Counting (ARC) manages memory automatically by tracking strong references to class instances. When an instance has zero strong references left, ARC deallocates it.
+
+3. **Difference between `weak`, `strong`, and `unowned`?**  
+   `strong` is the default and increases an object's reference count. `weak` does not increase the count and becomes `nil` when the object is deallocated (optional), while `unowned` also does not increase the count but assumes the object stays alive while accessed.
+
+4. **What is a retain cycle?**  
+   A retain cycle happens when two objects hold strong references to each other (or a closure strongly captures `self`), preventing ARC from deallocating either object and causing a memory leak. Breaking it typically involves using `[weak self]` or `weak` delegates.
+
+5. **Difference between `struct` and `class`?**  
+   Structs are value types (copied on assignment) and do not support inheritance. Classes are reference types (shared by reference), support inheritance, and have their memory managed by ARC.
+
+6. **Explain GCD and `OperationQueue`.**  
+   Grand Central Dispatch (GCD) is a lightweight API for dispatching concurrent tasks onto serial or concurrent queues. `OperationQueue` is a higher-level abstraction built on GCD that adds task dependencies, cancellation, and priorities.
+
+7. **What is `async/await`?**  
+   `async/await` is Swift's structured concurrency syntax that lets you write asynchronous code linearly instead of nesting completion handlers, improving readability and error handling.
+
+8. **How does CoreData work?**  
+   CoreData is Apple's local persistence framework built around managed objects and contexts (`NSManagedObjectContext`). Changes are made in a context, persisted to an underlying store (such as SQLite), and kept synchronized across threads carefully.
+
+9. **How do you implement offline-first architecture?**  
+   Use a local-first approach: save user creates/updates immediately to CoreData or SQLite, maintain a pending sync queue, monitor connectivity, and sync with the backend using retries, timestamps, and conflict resolution when online.
+
+10. **How do you handle API failures?**  
+    Catch network errors, inspect HTTP status codes, retry transient failures, show meaningful error messages to the user, fall back to cached data when appropriate, and log errors for debugging and monitoring.
+
+11. **How do you resolve data synchronization conflicts?**  
+    Common approaches include comparing timestamps (e.g., last-write-wins), letting the server state take precedence, merging non-conflicting fields, or prompting the user to choose on critical records.
+
+12. **How do you optimize app performance?**  
+    Keep heavy work off the main thread, use lazy loading, image caching, reusable cells, pagination, and efficient database queries, and profile bottlenecks regularly with Xcode Instruments.
+
+13. **How do you identify memory leaks?**  
+    Use Xcode Instruments—specifically **Allocations** and **Leaks**—alongside the Memory Graph Debugger to spot objects that are never deallocated and trace the strong references keeping them alive.
+
+14. **What is dependency injection?**  
+    Passing an object's dependencies (such as a network service or repository) into it from the outside rather than creating them internally. This decouples components and makes unit testing much easier with mocks.
+
+15. **How do you debug production crashes?**  
+    Assess user impact, inspect crash reports and logs, reproduce the issue, isolate the root cause, implement and test a fix, roll it out safely, monitor post-release metrics, and document preventive measures.
+
+16. **Difference between UIKit and SwiftUI?**  
+    UIKit is imperative and centers on `UIView`, `UIViewController`, `UITableView`, and `UICollectionView`. SwiftUI is declarative and drives UI updates from state (`State`, `Binding`, `Observable`).
+
+17. **How do you manage background tasks?**  
+    Offload non-UI work from the main thread using GCD, `OperationQueue`, or Swift concurrency, and update UIKit UI back on the main thread since UIKit is generally not thread-safe.
+
+18. **How do you ensure thread safety?**  
+    Avoid race conditions and deadlocks by using serial queues, Swift Actors, and isolating UI updates to the main thread when sharing mutable state across concurrent tasks.
+
+19. **How do you handle large datasets in `UITableView`?**  
+    Combine reusable cells, pagination, lazy loading, image caching, and efficient local database queries so memory stays low and scrolling remains smooth.
+
+20. **Explain your end-to-end feature development process.**  
+    Clarify unclear requirements, make architectural decisions, spot technical limitations early, implement with unit tests and code reviews, collaborate with QA/backend/product, and monitor crashes and performance after release.
 
 ---
 
