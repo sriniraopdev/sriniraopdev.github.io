@@ -1,7 +1,6 @@
-# Senior iOS Developer Interview Preparation Guide
+[Home](index) | [Basics](basics) | [Design & Architecture](designarch)
 
-**Core Focus Areas:** Swift & Objective-C, Architecture (MVVM / Coordinator / DI), Offline-First Design, Concurrency, Memory & Performance Optimization, and End-to-End Engineering Ownership.
-
+# IOS Basics
 ---
 
 ## 1. Core iOS Development: Swift & Objective-C
